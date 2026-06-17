@@ -1,0 +1,169 @@
+@import url('https://api.fontshare.com/v2/css?f[]=clash-display@200,300,400,500,600,700,900&f[]=general-sans@200,300,400,500,600,700,800,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "General Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Clash Display", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Overwrite purple and other colors in tailwind theme to map directly to premium glassy/neon shades */
+  --color-purple-50: #fafaf9;
+  --color-purple-100: #eef2ff;
+  --color-purple-200: #e0e7ff;
+  --color-purple-300: #c7d2fe;
+  --color-purple-400: #a5b4fc;
+  --color-purple-500: #6366f1; /* Premium Electric violet */
+  --color-purple-600: #4f46e5;
+  --color-purple-650: #4338ca;
+  --color-purple-700: #3730a3;
+  --color-purple-850: #1e1b4b;
+  --color-purple-900: #0f172a;
+  --color-purple-950: #020617;
+
+  --color-indigo-50: #ecfeff;
+  --color-indigo-100: #cffafe;
+  --color-indigo-200: #a5f3fc;
+  --color-indigo-350: #67e8f9;
+  --color-indigo-500: #06b6d4;
+  --color-indigo-600: #0891b2;
+  --color-indigo-650: #0e7490;
+  --color-indigo-700: #155e75;
+  --color-indigo-950: #083344;
+
+  --color-cyan-100: #ecfeff;
+  --color-cyan-300: #67e8f9;
+  --color-cyan-400: #22d3ee;
+  --color-cyan-500: #06b6d4;
+
+  /* Elevate font sizes project-wide */
+  --text-4xs: 0.72rem;
+  --text-3xs: 0.85rem;
+  --text-2xs: 0.95rem;
+  --text-xs: 1.05rem;
+  --text-sm: 1.15rem;
+  --text-base: 1.25rem;
+  --text-lg: 1.4rem;
+  --text-xl: 1.65rem;
+  --text-2xl: 2.0rem;
+  --text-3xl: 2.4rem;
+  --text-4xl: 3.0rem;
+  --text-5xl: 3.8rem;
+  --text-6xl: 4.8rem;
+}
+
+@layer base {
+  html, body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    letter-spacing: -0.012em;
+    @apply text-slate-100 antialiased bg-[#030012];
+  }
+  
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: var(--font-display);
+    font-weight: 800 !important; /* ExtraBold */
+    letter-spacing: 0.04em !important; /* Premium generous spacing */
+  }
+
+  /* Target buttons and inputs explicitly to ensure they use General Sans with robust weights */
+  button, select, input, textarea, nav, a {
+    font-family: var(--font-sans);
+    letter-spacing: -0.005em;
+  }
+}
+
+/* Glassmorphism Primitives */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-glow {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 35px -5px rgba(56, 189, 248, 0.1);
+}
+
+.glass-input {
+  background: rgba(10, 10, 16, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-input:focus {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(10, 10, 16, 0.65);
+  box-shadow: 0 0 20px -3px rgba(56, 189, 248, 0.25);
+}
+
+/* Glowing text and borders */
+.glow-text-cyan {
+  text-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+}
+
+.glow-text-pink {
+  text-shadow: 0 0 20px rgba(244, 114, 182, 0.5);
+}
+
+.glow-text-violet {
+  text-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+}
+
+/* Custom premium hover cards with reflections */
+.glass-card-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card-hover:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-5px);
+  box-shadow: 0 25px 50px -12px rgba(56, 189, 248, 0.15);
+}
+
+/* Sphere floating dynamics */
+@keyframes float-sph-1 {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-25px) scale(1.08);
+  }
+}
+
+@keyframes float-sph-2 {
+  0%, 100% {
+    transform: translateY(0) scale(1.05);
+  }
+  50% {
+    transform: translateY(30px) scale(0.95);
+  }
+}
+
+@keyframes float-sph-3 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(20px, -20px) scale(1.1);
+  }
+}
+
+.animate-sphere-1 {
+  animation: float-sph-1 12s ease-in-out infinite;
+}
+
+.animate-sphere-2 {
+  animation: float-sph-2 15s ease-in-out infinite;
+}
+
+.animate-sphere-3 {
+  animation: float-sph-3 18s ease-in-out infinite;
+}
